@@ -1,4 +1,4 @@
-# PulseBridge-Net — single-version, manuscript-aligned source staging
+# Remote Photoplethysmography-Guided Multi-Task Learning for Blood Pressure and Arterial Stiffness Estimation from Facial Video
 
 **Status: PRE-RELEASE / SOURCE-ALIGNED CANDIDATE. Not yet a verified reproduction of published results.**
 
