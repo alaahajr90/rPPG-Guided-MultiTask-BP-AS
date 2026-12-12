@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/RELEASE_READINESS.md -->
+
 # Public-release readiness — PulseBridge-Net (31 Oct 2026)
 
 **Scientific status:** authenticated core Stage-2 v4 and Stage-3 A2 source,

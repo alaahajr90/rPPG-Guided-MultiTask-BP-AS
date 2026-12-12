@@ -1,3 +1,5 @@
+# HISTORICAL SOURCE - NOT CURRENT P4. Former path: tests/test_stage3_a2_authentic_source.py
+
 """Data-free SHA-256 contract for the 13 authenticated Stage-3 A2 files."""
 from pathlib import Path
 import hashlib

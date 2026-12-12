@@ -1,3 +1,5 @@
+# HISTORICAL SOURCE - NOT CURRENT P4. Former path: stage2/run_stage2_v4_morph.sh
+
 #!/usr/bin/env bash
 set -euo pipefail
 

@@ -7,7 +7,7 @@ SEED = 42
 
 PROJECT_ROOT = Path("/home/hajr/mcd_rppg/code_HR_RR_model/PulseBridge_Net")
 STAGE1_DIR = PROJECT_ROOT / "Stage_1_PulseRepresentation"
-STAGE2_DIR = PROJECT_ROOT / "Stage_2_rPPG_FineTuning_v4_MorphologyPreserving"
+STAGE2_DIR = Path(__file__).resolve().parent
 OUTPUT_ROOT = STAGE2_DIR / "results"
 
 DATA_ROOT = Path("/home/hajr/Desktop/mcd_rppg_clips")
@@ -163,3 +163,10 @@ MORPH_NORM_EPS = 1e-6
 # is forbidden for this v4 line of work.
 EVALUATE_BLIND_IN_STAGE2 = False
 MORPHOLOGY_AUDIT_BASELINE_MEDIAN_R = 0.16879113595892714
+
+import os
+OUTPUT_ROOT = Path(os.environ["CAL_RUN_ROOT"]) / "stage2"
+
+W_CORR = 1.0
+W_WAVE = float(os.environ.get("CAL_WAVE", "0"))
+W_DERIVATIVE = W_SPECTRUM = W_BAND = W_STD = W_MORPH_D1 = W_MORPH_D2 = W_MORPH_MULTISCALE = AUX_WEIGHT = 0.0

@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/SUPERVISOR_HANDOFF.md -->
+
 # PulseBridge-Net — verified source handoff for supervisor review
 
 **Source state as of 31 Oct 2026**

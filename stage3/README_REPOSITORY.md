@@ -1,22 +1,14 @@
-# Stage 3 — authenticated original selected A2 source
+# Stage 3 — P4 paired multi-task vascular estimation (selected)
 
-The 13 core Python source files in this directory are the **exact originals**
-from the Linux `A2_NoVarianceLoss` experiment, with byte-identical SHA-256
-hashes to the final-development A2 training contract. See
-[`docs/STAGE3_A2_ORIGINAL_SOURCE_AUDIT.md`](../docs/STAGE3_A2_ORIGINAL_SOURCE_AUDIT.md)
-and [`provenance/STAGE3_A2_ORIGINAL_SOURCE_SHA256.json`](../provenance/STAGE3_A2_ORIGINAL_SOURCE_SHA256.json).
+The active source in `stage3/` was copied unchanged from **`stage3_paired_study/`** inside the supplied December revision ZIP, *not* from `stage3/` (E0) or `stage3_E0_backup_*`.
 
-**A2 selected objective**: `V11_VARIANCE_WEIGHT=0.0` (where the reference v20
-configuration used `0.05`). The Stage-2 waveform standard-deviation objective
-remains unchanged. Historical final-development A2 contract: 13 epochs,
-physical batch size 8, learning rate `1.5e-4`, weight decay `2e-4`, seed 42,
-paired-loss coefficient 0.20. The `train_stage3_cv.py` file implements the
-cross-validation stage; the separately fingerprinted final-development trainer
-was not located in the searched Linux project.
+Effective configuration requires `CAL_RUN_ROOT`, `STAGE3_PAIRED_OUTPUT`, `STAGE3_PAIR_ALPHA=1.0`. The last overrides define the selected P4 loss:
 
-Historical filenames with older version suffixes remain for internal imports;
-these should not be interpreted as multiple simultaneously selected models.
-Source paths point to the original Linux workstation and require deliberate
-mapping to run on another system. **No private subject data, weights, caches,
-or frozen test outcomes are redistributed.** Source-level authenticity alone
-does not establish full numerical reproducibility of reported metrics.
+- `V11_MAE_WEIGHT=1.0`, `V11_RMSE_WEIGHT=0`, `V11_CCC_WEIGHT=0`, `V11_VARIANCE_WEIGHT=0`.
+- `V11_SBP_WEIGHT=V11_DBP_WEIGHT=V11_STIFFNESS_WEIGHT=1/3`.
+- `V14_PAIR_WEIGHT=1.0`, paired Huber beta 0.5.
+- Matching D03 residual correction for paired SBP with detached base difference; DBP and stiffness retain 0.45/0.40/0.15 pair-comparison coefficients.
+- CV maximum 180 epochs, early-stop patience 28, learning rate 1.5e-4, weight decay 2e-4, batch 8.
+- Held-out: average *ten frozen fold-matched* Stage2/Stage3 predictions in native units after fold-specific inverse target scaling. **No full-development refit**.
+
+`test_P4_ensemble.py` is a transparent historical **held-out evaluation script**, not an automated test. Do not execute it without separately authorized access to the original private dataset and checkpoints, and do not recompute the already-used held-out cohort as an exploratory activity.

@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/ACTIVE_SOURCE_SELECTION.md -->
+
 # Canonical PulseBridge-Net study implementation
 
 The top-level research implementation selects **one code path per stage**:

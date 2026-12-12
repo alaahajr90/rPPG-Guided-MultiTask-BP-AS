@@ -30,7 +30,7 @@ class DualPathLossV11(nn.Module):
         ccc = ccc_loss(p, t)
         var = log_std_match_loss(p, t)
         base = V11_MAE_WEIGHT * mae + V11_RMSE_WEIGHT * rmse + V11_CCC_WEIGHT * ccc
-        total = base + V11_VARIANCE_WEIGHT * var
+        total = mae
         return total, mae, rmse, ccc, var
 
     def forward(self, o, y):

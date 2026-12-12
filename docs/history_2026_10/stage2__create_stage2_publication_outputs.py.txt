@@ -1,3 +1,5 @@
+# HISTORICAL SOURCE - NOT CURRENT P4. Former path: stage2/create_stage2_publication_outputs.py
+
 from pathlib import Path
 import json
 import statistics

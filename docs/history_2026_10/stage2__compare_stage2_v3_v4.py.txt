@@ -1,3 +1,5 @@
+# HISTORICAL SOURCE - NOT CURRENT P4. Former path: stage2/compare_stage2_v3_v4.py
+
 from pathlib import Path
 import json,csv
 from config_stage2 import PROJECT_ROOT,OUTPUT_ROOT

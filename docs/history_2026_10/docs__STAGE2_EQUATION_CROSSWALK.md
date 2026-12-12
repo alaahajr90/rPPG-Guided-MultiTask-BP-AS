@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/STAGE2_EQUATION_CROSSWALK.md -->
+
 # Stage 2 — authentic Linux v4 source ↔ manuscript equations
 
 Validated against 42-page manuscript `main(20261030-154034).pdf`,

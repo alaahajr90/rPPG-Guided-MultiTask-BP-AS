@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/STAGE3_A2_ORIGINAL_SOURCE_AUDIT.md -->
+
 # Stage 3 A2 — Original Linux source authentication (2026-10-31)
 
 **Finding:** all 13 Stage-3 Python files included in the final-development A2

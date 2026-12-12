@@ -1,3 +1,5 @@
+# HISTORICAL SOURCE - NOT CURRENT P4. Former path: stage2/install_stage2_v4_morph.sh
+
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="/home/hajr/mcd_rppg/code_HR_RR_model/PulseBridge_Net"

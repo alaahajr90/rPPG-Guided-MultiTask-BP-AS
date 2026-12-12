@@ -77,8 +77,10 @@ def run_epoch(model, dl, crit, opt, device, scaler, training, collect_details=Fa
             # pair gradient is into the D03 correction head; backbone is isolated.
             pair_loss,pair_parts,npairs,aux_pairs=paired_residual_d03_loss_v20(model,out,yn,meta)
             aux_sbp_pairs.extend(aux_pairs)
-            if training:
+            if V14_PAIR_WEIGHT != 0:
                 loss=loss+V14_PAIR_WEIGHT*pair_loss
+            else:
+                out["sbp"] = out_abs["sbp"]
 
             parts=dict(parts)
             parts.update(pair_parts)
@@ -220,6 +222,7 @@ def one_fold(fi,refs,labels,batch,device,log,contract,resume):
         selection_score(row,sc)
         sch.step(row['val_selection_score'])
         hist.append(row); write_csv(d/'training_history.csv',hist)
+        log.info("ALL_METRICS %s", row)
 
         log.info(
             'Fold %02d | %03d/%03d | sel %.4f abs %.4f delta %.4f | '
