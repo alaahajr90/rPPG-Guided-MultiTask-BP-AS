@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/STAGE2_V4_SOURCE_AUDIT.md -->
+
 # Stage 2 v4 — original source provenance (31 Oct 2026)
 
 The source ZIP uploaded from the Linux training workstation contains 17 entries,

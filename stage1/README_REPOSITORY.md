@@ -1,14 +1,7 @@
-# Stage 1: Self-supervised facial representation learning
+# Stage 1 — self-supervised facial video representation
 
-Original source from uploaded Stage-1 final package, copied without algorithm changes.
+The Stage-1 Python source is preserved unchanged in the rPPG-VascNet update. Its seven Conv3D layers produce `[B,128,64]` temporal encoder features from `[B,3,128,64,64]` RGB ROI clips.
 
-- 7 Conv3D layers, 128-frame time dimension preserved, output `[B,128,64]`.
-- Projection MLP is used only during Stage-1 SSL.
-- Time-index positive pairs, one-direction margin-adjusted contrastive objective
-  and temporal cosine regularizer, with temperature 0.07, margin 0.30,
-  temporal weight 0.25.
-- Augmentation preserves the original 0..255 RGB scale; no PPG labels in SSL.
-- Uses **original frozen subject roster**, 540 development / 60 test and 10 CV folds.
+The selected revised P4 study uses **fold-matched** Stage-1 encoder checkpoints to initialize Stage-2 fold models. A historical full-development Stage-1 encoder is documented in `README_STAGE1_FINAL.md`, but it is **not** evidence that P4 used full-development Stage-2/Stage-3 refits. P4 held-out evaluation used ten frozen fold pipelines.
 
-Caution: supplied configuration uses original absolute filesystem paths and hashes.
-Do not regenerate a new split over QC-filtered videos.
+Never regenerate the original 540/60 subject split or reuse held-out outcomes for training. Historical Linux paths and QC source hashes remain in the scientific code.

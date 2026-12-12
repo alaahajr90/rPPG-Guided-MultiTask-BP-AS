@@ -1,17 +1,7 @@
-# Stage 2 v4: historical workstation setup
+# Stage 2 installation and safety
 
-Source is the exact archived v4 code used on the original Linux workstation.
-Do **not** use a MacBook for training or as proof of the historical environment.
-Original source paths in `config_stage2.py` point to `/home/hajr/mcd_rppg/...`.
-They are preserved verbatim to retain source-file hashes. For portability,
-create your own working *copy* and update paths; do not label the changed copy
-byte-identical to the archived source.
+Original development was conducted on Linux. The observed `rppg_toolbox` environment at a later audit used Python 3.9.23, PyTorch 2.5.1, CUDA build 11.8, and an NVIDIA GeForce RTX 3060. That observation does **not** establish an exact dated environment lock for every experiment.
 
-Training needs the original data, 10-fold Stage-1 checkpoints, the frozen 540/60
-split, Data_QC_v2 Stage-2 ready manifest and checkpoints. Do not rerun a blind
-test or regenerate the split. `run_stage2_v4_morph.sh` is the archived
-*development-only* runner, and was written before the 118-epoch final fit.
-It is not a complete end-to-end replication command.
+The selected final correlation objective needs `CAL_RUN_ROOT` and `CAL_WAVE=0`. Original paths in source are Linux-specific and require private frozen folds/checkpoints; do not attempt to train the pipeline on a MacBook by running source commands.
 
-For no-data smoke checks run `python -m unittest discover -s tests -v`
-from repository root on a CPU/GPU environment with PyTorch installed.
+Safe CI check: `python -m unittest discover -s tests -v`. No model training or held-out inference is performed.

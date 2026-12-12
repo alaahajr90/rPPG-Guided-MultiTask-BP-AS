@@ -13,7 +13,7 @@ def build_contract(runtime):
     here = Path(__file__).resolve().parent
     tracked = (
         'config_stage3.py','data_stage3.py','model_stage3.py','model_stage3_v8_base.py',
-        'losses_stage3.py','paired_loss_v19.py','paired_sampler_v11.py','train_stage3_cv.py',
+        'losses_stage3.py','paired_loss_v20.py','paired_sampler_v11.py','train_stage3_cv.py',
         'metrics_stage3.py','runtime_stage3.py','training_contract.py'
     )
     code = {n: sha256_file(here / n) for n in tracked}
@@ -27,7 +27,7 @@ def build_contract(runtime):
         'stage2_final_sha256': None,
         'rppg_cache_root': str(CACHE_ROOT),
         'latent_cache_root': str(LATENT_CACHE_ROOT),
-        'cache_policy': 'reuse exact v10 development rPPG + fold-matched Stage2-f7 latent caches; no blind cache',
+        'cache_policy': 'new fold-matched development rPPG and F7 caches; no blind cache',
         'unit_of_training': 'subject-state, paired Before/After batches',
         'unit_of_primary_evaluation': 'subject-state',
         'targets': ['SBP','DBP','dataset-native rigidity'],

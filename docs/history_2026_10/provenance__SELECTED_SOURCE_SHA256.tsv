@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: provenance/SELECTED_SOURCE_SHA256.tsv -->
+
 relative_path	sha256
 .github/workflows/static-audit.yml	e4fee4e4be65e43ee20a792a3c472ab85d2ceefc65534fadff7fe24075319de7
 .gitignore	fe848df25c29603247a97fbe5d8e84f23e2b1abf41054d1e8fc6efaa43975a01

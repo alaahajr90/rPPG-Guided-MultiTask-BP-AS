@@ -284,6 +284,7 @@ def train_one_fold(fold_info, all_recordings, batch_size, device, log, resume):
             **{f"val_{k}": v for k, v in va.items()},
         }
         history.append(row); write_rows_csv(hist_path, history)
+        log.info("ALL_METRICS %s", row)
         scheduler.step(row["val_total_loss"])
 
         lrs = [g["lr"] for g in optimizer.param_groups]
@@ -382,6 +383,7 @@ def final_fit(all_recordings, protocol, best_epochs, batch_size, device, log, re
         tr, _, _ = run_epoch(model, loader, criterion, optimizer, device, True, False)
         row = {"epoch": epoch, **{f"train_{k}": v for k,v in tr.items()}}
         history.append(row); write_rows_csv(hist_path, history)
+        log.info("ALL_METRICS %s", row)
         log.info("FINAL v4-MORPH | %03d/%03d | loss=%.4f r=%.4f RMSE=%.4f stdRatio=%.3f",
                  epoch, epochs, row["train_total_loss"], row["train_pearson_r"],
                  row["train_rmse"], row["train_std_ratio"])

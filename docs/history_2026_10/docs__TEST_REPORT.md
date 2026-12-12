@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/TEST_REPORT.md -->
+
 # Test scope
 
 Run synthetic unit checks with:

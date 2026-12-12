@@ -1,44 +1,12 @@
-# Stage 2 — authenticated original Linux v4 MorphologyPreserving source
+# Stage 2 — Correlation-only rPPG reconstruction (selected)
 
-**Canonical source:** Author-supplied `Stage_2_rPPG_FineTuning_v4_MorphologyPreserving` archive received 31 October 2026.
-The 13 Python source files in this folder are **byte-identical** to the corresponding
-files supplied from the Linux training workstation. Four principal hashes match the
-workstation's source-audit report. See `../provenance/STAGE2_V4_ORIGINAL_SOURCE_SHA256.json`.
+The selected study preserves the supplied original Stage-2 decoder/encoder source. Although the module contains historical v3/v4 loss functions and initial coefficients, its *final configuration override* sets correlation weight = 1 and waveform, derivative, spectrum, band, standard deviation, morphology and auxiliary weights = 0 when `CAL_WAVE=0`.
 
-The training workstation is Linux (`/home/hajr/...`), *not* the MacBook used for GitHub commits.
-Historical absolute workstation paths in `config_stage2.py` are retained deliberately to preserve
-source identity. They must be configured for another training machine; this repository's GitHub CI
-only performs data-free tests and does not attempt to train.
+- Input: 128 frames, 3×64×64 ROI, original pixel scale (not /255).
+- Transfer: fold-matched Stage-1 seven-layer Conv3D encoder; frozen BatchNorm running statistics.
+- Decoder: dilated Conv1D residual stack; three auxiliary heads present but unsupervised.
+- Output: reconstructed rPPG `[B,128]` and separate late F7 `[B,128,64]` via `forward_late_features`.
+- CV: 120 epochs maximum, patience 18, AdamW with early encoder LR 1e-5, late LR 5e-5, decoder LR 2e-4.
+- Training: on Linux with original private splits/caches only; the public repo is **not** a complete runnable numerical reproduction.
 
-## Manuscript match
-
-- ROI input `[B,3,128,64,64]`, `SCALE_TO_01=False`, Stage-1 Conv3D initialization;
-  encoder Conv3D fine-tuning with frozen BatchNorm, TCN dilations `(1,2,4,8)`;
-  three auxiliary waveform heads.
-- The waveform loss contains Pearson, waveform, derivative, spectral, pulse-band,
-  waveform-standard-deviation terms and the original auxiliary-head term.
-- Authentic v4 adds `normalized_d1_shape_per_sample` (0.15),
-  `normalized_d2_shape_per_sample` (0.35), and `multiscale_shape_per_sample` (0.20,
-  lags 1/2/4), as described in manuscript Eqs. (11–17).
-- Original `Stage2RPPGModel.forward()` yields `rppg`, `aux_rppg` and `all_rppg`.
-  The final 64-dimensional `F7` sequence is obtained via
-  `model.forward_late_features(x)[-1]`, **not** via `forward()['f7']`.
-  Model parameters and tensor shapes are unchanged.
-- `train_stage2_cv.py` implements development 10-fold training. The original
-  `run_stage2_v4_morph.sh` is **historical CV-only** (`--skip-final`). A final
-  development fit is described in the manuscript, but its archived run contract
-  and exact checkpoint provenance have not been independently checked here.
-
-## Historical-source limitations
-
-- Authenticated source-code identity does not itself prove the SHA-256 of trained
-  Stage-2 v4 fold/final checkpoints or reproduce published metrics.
-- The original `PACKAGE_MANIFEST.json` has an inconsistent hash for
-  `inspect_stage2.py`; this is explicitly recorded in the provenance report.
-- One older v4 README describes a blind-test status from an earlier experiment.
-  It is not used to revise the frozen evaluation protocol in the manuscript.
-- Some code needs original HDF5 data, QC manifests and frozen Stage-1 checkpoints;
-  none are distributed here. This source must not be used to re-tune on the
-  independent 60-subject test cohort.
-
-See `../docs/STAGE2_V4_SOURCE_AUDIT.md` for code-to-paper details.
+Do **not** run the older `refit_final_corr.py`: the revised P4 study uses ten frozen fold checkpoints without full-development refitting.

@@ -1,0 +1,47 @@
+{
+  "paper_title": "rPPG-VascNet: Multi-Task Learning for Blood Pressure and Arterial Stiffness Estimation",
+  "revision_date": "2026-12-11",
+  "source_zip_name": "code stage 2 and  stage 3.zip",
+  "source_zip_sha256": "4f9639a7ce3788576bc696637daf8c15dde0ded6541dc06f2d124a8a6b3be05a",
+  "selected_stage2_source": "stage2/",
+  "selected_stage3_source": "stage3_paired_study/",
+  "p4_pair_alpha": 1.0,
+  "stage2_effective_env": {
+    "CAL_WAVE": "0"
+  },
+  "stage3_effective_env": {
+    "STAGE3_PAIR_ALPHA": "1.0"
+  },
+  "source_files_sha256": {
+    "stage2/config_stage2.py": "be2a8d3dfa9fb1827ba75dc8927109eba630470c4682fa769a97862ad0c1aadf",
+    "stage2/data_stage2.py": "4b0231ea664e2e731307d7afcff1239d5bc548ee2bab9eca506d54d346f10247",
+    "stage2/diagnostics_stage2.py": "28d6426b853b9a6a67c8f30ec8a94423706583f21039bae9482fe4de44724c34",
+    "stage2/inspect_stage2.py": "8ba6ad17e9e67908a5aa969b2ce8ad3d0fac781ef846a56e0de3c731636b65fb",
+    "stage2/io_utils.py": "94fc7abf6c5322381eb3463b7abaca733ee0884162fbb640273515992ee87399",
+    "stage2/losses_stage2.py": "0160ebb40dd5466eb3426c85879454df6d5a5250cbc1b23be17a02d7d65292eb",
+    "stage2/metrics_stage2.py": "c07953c17fcea64585b530863b0b820376ac00739efb7d4e3f8676b5cfd4b086",
+    "stage2/model_stage2.py": "a86f2a144785ee44f6d81161e5f041109d7c1430860603592671a9d5e33bdd94",
+    "stage2/protocol_stage2.py": "6cd8c25c290d49f49349076809da6396e4d02a0f8b7cad29cdf3b76f474d4748",
+    "stage2/runtime_stage2.py": "2b486913df7dabae5917b191a0f6aa0534cc742fa5e5f7023c2450fb71c1cf72",
+    "stage2/train_stage2_cv.py": "0456ddc0375c4b1f006baf2c67c4ac2443c4a87a8b7abcdf9d5491fed9eafe11",
+    "stage2/training_contract.py": "ce4056d9bd117a4002f02f05780de8f7e5a660108260a90dce3aa5f27f081f2f",
+    "stage3/build_new_cache.py": "3226cb60eb812d81bbb27ae3ac4b6978b06c7ee67959e302d14c0e85c044c822",
+    "stage3/config_stage3.py": "7912b53fd526aff5687f86e7cff5f1be3c9137f03f27d8f96a524a9795b72b19",
+    "stage3/data_stage3.py": "b0505a35e70868237ffc50ff87ee2b69cff456bca37e46120105bf66a39215bd",
+    "stage3/io_utils.py": "742a12d4a220ea38d85db4f5cfcd639d054b7d5d83730fb081e7aca480d30ca4",
+    "stage3/losses_stage3.py": "9d84d2b54df35eae3dda71efe2f00da851d05e47c02efd09039574a5115fbc02",
+    "stage3/metrics_stage3.py": "228b2d129765f4d1b28c1db4d2dbbe312b21301e90667794f13461b148ac7f72",
+    "stage3/model_stage3.py": "64586d0b5eae4c8c44a3cc1c64e273c9bfa49372ca50865e01e67f090d309a10",
+    "stage3/model_stage3_v8_base.py": "7acdaf6d4c034499320fa5b3248a94eb833650e1f87d1daf96e007fbbbbb4beb",
+    "stage3/paired_loss_v19.py": "5b12fbf93043c35ea3835e76e33bc31ca7566ddf4e0c2a7064be5409979cabf8",
+    "stage3/paired_loss_v20.py": "7ff6108ce81c6dfe033b7caadea4c402dfafa94db072bdba478c42090422d11d",
+    "stage3/paired_sampler_v11.py": "c85b4a10781b5d6a790d9173faff2b0e860e75cde969abe886d8bb922ea978e7",
+    "stage3/protocol_stage3.py": "0d89b6803f207503da0402678bc6f6fc988284c76a6d66954a5bce7f7c034db7",
+    "stage3/runtime_stage3.py": "ae0068633eee0972851a7cf3b4abd4097e011c7bdc4f3d8d0be8cc44c2a81144",
+    "stage3/stage2_bridge.py": "2a6497ed4951db4818f3d14b8f6eee5ae13567acd4b8fdaa7e7a6ad589572869",
+    "stage3/test_P4_ensemble.py": "5dedf99530dcd3f5993ca29e59c917b93ed020d263bda6ed5d7e28c7dc8a3417",
+    "stage3/train_stage3_cv.py": "132993762a964012a71744bd84fe59eff265b8416a6b4087ee7771737d46c09b",
+    "stage3/training_contract.py": "e2ab04f3bb5b627138074ee5ccc16e7e6d9608c585cda11585feb502b62dfd37"
+  },
+  "scientific_note": "Source SHA provenance only; no checkpoint/output authentication or retraining."
+}

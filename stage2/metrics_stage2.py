@@ -23,7 +23,7 @@ def waveform_metrics_per_sample(pred, target, fps=None):
     fs = None if fps is None else _np(fps).reshape(-1)
 
     keys = [
-        "mae", "rmse", "pearson_r", "abs_pearson_r", "cosine",
+        "mae", "mse", "rmse", "pearson_r", "abs_pearson_r", "cosine",
         "derivative_rmse", "pred_std", "target_std", "std_ratio",
         "best_lag_r", "best_lag_frames", "best_lag_seconds",
     ]
@@ -31,6 +31,7 @@ def waveform_metrics_per_sample(pred, target, fps=None):
 
     for i, (a, b) in enumerate(zip(p, y)):
         vals["mae"].append(float(np.mean(np.abs(a - b))))
+        vals["mse"].append(float(np.mean((a-b)**2)))
         vals["rmse"].append(float(np.sqrt(np.mean((a - b) ** 2))))
         r0 = _corr(a, b)
         vals["pearson_r"].append(r0)

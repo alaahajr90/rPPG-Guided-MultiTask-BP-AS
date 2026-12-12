@@ -4,8 +4,8 @@ import os
 SEED = 42
 PROJECT_ROOT = Path("/home/hajr/mcd_rppg/code_HR_RR_model/PulseBridge_Net")
 STAGE1_DIR = PROJECT_ROOT / "Stage_1_PulseRepresentation"
-STAGE2_DIR = PROJECT_ROOT / "Stage_2_rPPG_FineTuning_v4_MorphologyPreserving"
-STAGE3_DIR = PROJECT_ROOT / "Stage_3_SupervisorModel_v20_FrozenResidualD03"
+STAGE2_DIR = Path(__file__).resolve().parent.parent / "stage2"
+STAGE3_DIR = Path(__file__).resolve().parent
 OUTPUT_ROOT = Path(os.environ["STAGE3_OUTPUT_ROOT_OVERRIDE"]) if os.environ.get("STAGE3_OUTPUT_ROOT_OVERRIDE") else STAGE3_DIR / "results"
 
 # Reuse the exact frozen development caches used by v10.
@@ -80,7 +80,7 @@ LR_MIN = 1e-6
 V11_MAE_WEIGHT = 0.55
 V11_RMSE_WEIGHT = 0.30
 V11_CCC_WEIGHT = 0.15
-V11_VARIANCE_WEIGHT = 0.0
+V11_VARIANCE_WEIGHT = 0.05
 V11_VARIANCE_EPS = 1e-6
 
 # Target weights retained exactly from v10.
@@ -191,3 +191,39 @@ V20_VERSION = "v20_FrozenResidualD03"
 V20_SBP_RESIDUAL_WEIGHT = 1.0
 V20_SELECTION_ABS_WEIGHT = 0.80
 V20_SELECTION_FINAL_SBP_DELTA_WEIGHT = 0.20
+
+RUN_ROOT = Path(os.environ["CAL_RUN_ROOT"])
+OUTPUT_ROOT = RUN_ROOT / "stage3"
+CACHE_ROOT = RUN_ROOT / "wave_cache"
+LATENT_CACHE_ROOT = RUN_ROOT / "latent_cache"
+STAGE2_FOLDS_ROOT = RUN_ROOT / "stage2/folds"
+V11_MAE_WEIGHT = 1.0
+V11_RMSE_WEIGHT = V11_CCC_WEIGHT = V11_VARIANCE_WEIGHT = V14_PAIR_WEIGHT = 0.0
+V11_SBP_WEIGHT = V11_DBP_WEIGHT = V11_STIFFNESS_WEIGHT = 1/3
+V11_VERSION = "Calibration_MAE_only"
+
+
+# ===== STAGE 3 CONTROLLED PAIRED LOSS STUDY =====
+
+OUTPUT_ROOT = Path(
+    os.environ["STAGE3_PAIRED_OUTPUT"]
+)
+
+V11_MAE_WEIGHT = 1.0
+V11_RMSE_WEIGHT = 0.0
+V11_CCC_WEIGHT = 0.0
+V11_VARIANCE_WEIGHT = 0.0
+
+V11_SBP_WEIGHT = 1.0 / 3.0
+V11_DBP_WEIGHT = 1.0 / 3.0
+V11_STIFFNESS_WEIGHT = 1.0 / 3.0
+
+V14_PAIR_WEIGHT = float(
+    os.environ["STAGE3_PAIR_ALPHA"]
+)
+
+assert V14_PAIR_WEIGHT > 0
+
+V11_VERSION = "Calibration_MAE_Paired_Study"
+
+# ===== END CONTROLLED STUDY =====

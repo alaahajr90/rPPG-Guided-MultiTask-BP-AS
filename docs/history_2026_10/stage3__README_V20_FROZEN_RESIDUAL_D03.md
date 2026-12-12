@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: stage3/README_V20_FROZEN_RESIDUAL_D03.md -->
+
 # v20 — Frozen-Residual-D03
 
 Controlled successor to v19.

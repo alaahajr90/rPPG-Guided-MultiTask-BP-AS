@@ -193,7 +193,7 @@ class RPPGPhysioCompositeLoss(nn.Module):
             aux_stack = final_per.new_zeros((len(final_per), 0))
             aux_mean = final_per.new_zeros(final_per.shape)
 
-        total_per = final_per + AUX_WEIGHT * aux_mean
+        total_per = sum(w * v for w, v in [(W_CORR,corr_loss),(W_WAVE,wave),(W_DERIVATIVE,derivative),(W_SPECTRUM,spectrum),(W_BAND,band),(W_STD,std_loss),(W_MORPH_D1,morph_d1),(W_MORPH_D2,morph_d2),(W_MORPH_MULTISCALE,morph_multiscale),(AUX_WEIGHT,aux_mean)] if w != 0)
 
         parts = {
             "total": total_per.mean(),

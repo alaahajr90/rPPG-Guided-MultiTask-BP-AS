@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/MISSING_SOURCES_AND_RELEASE_BLOCKERS.md -->
+
 # Remaining documentation and publication-release gates
 
 ## Source-level verification completed

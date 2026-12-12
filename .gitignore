@@ -42,3 +42,26 @@ artifacts/
 frozen_subject_split.json
 development_10folds.json
 04_*_manifest.csv
+
+# rPPG-VascNet source-only release: never commit study artifacts
+runs/
+**/results/
+**/__pycache__/
+*.pyc
+*.log
+*.csv
+*.zip
+*.tar.gz
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.mp4
+*.avi
+*.mov
+**/BLIND_DISABLED_DO_NOT_USE/
+**/heldout_predictions*.csv
+**/ensemble_predictions*.csv

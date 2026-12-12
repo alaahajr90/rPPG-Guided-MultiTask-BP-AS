@@ -1,3 +1,5 @@
+<!-- HISTORICAL: October 2026 PulseBridge-Net/A2 documentation; NOT current P4. Original path: docs/SCIENTIFIC_MATCHING_AUDIT.md -->
+
 # PulseBridge-Net — source/manuscript scientific matching audit
 
 Reference manuscript: `main(20261030-154034).pdf` (42 pages).
